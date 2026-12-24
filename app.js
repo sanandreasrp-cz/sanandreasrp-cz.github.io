@@ -598,14 +598,16 @@ void main() {
     vec2 game = angle / 0.000130899694 + vec2(350.0, 1800.0);
     vec2 uv = vec2((game.x + 4140.0) / 9000.0, (8400.0 - game.y) / 13500.0);
     vec2 grid = abs(fract(degrees(angle) / 15.0 - 0.5) - 0.5) * 15.0;
-    vec3 color = vec3(0.482, 0.663, 0.776) + vec3(0.07) * (1.0 - smoothstep(0.0, 0.25, min(grid.x, grid.y)));
+    vec3 ocean = vec3(0.482, 0.663, 0.776);
+    float line = 0.07 * (1.0 - smoothstep(0.0, 0.25, min(grid.x, grid.y)));
+    vec3 color = ocean + line;
     if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) {
         vec2 cell = uv * vec2(2.0, 3.0);
         vec3 a = texture2D(t0, cell).rgb, b = texture2D(t1, cell - vec2(1.0, 0.0)).rgb;
         vec3 c = texture2D(t2, cell - vec2(0.0, 1.0)).rgb, d = texture2D(t3, cell - vec2(1.0, 1.0)).rgb;
         vec3 e = texture2D(t4, cell - vec2(0.0, 2.0)).rgb, f = texture2D(t5, cell - vec2(1.0, 2.0)).rgb;
         vec3 land = cell.y < 1.0 ? (cell.x < 1.0 ? a : b) : cell.y < 2.0 ? (cell.x < 1.0 ? c : d) : (cell.x < 1.0 ? e : f);
-        color = mix(color, land, smoothstep(0.25, 0.55, max(land.r, max(land.g, land.b))));
+        color = land + line * (1.0 - smoothstep(0.02, 0.08, distance(land, ocean)));
     }
     gl_FragColor = vec4(color * (0.35 + 0.65 * z), 1.0);
 }`;
