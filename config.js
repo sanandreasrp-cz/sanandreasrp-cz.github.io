@@ -14,5 +14,9 @@ window.SITE = {
         'https://r2.fivemanage.com/t2CWH0ky59Dq9zY3JKBib/Loading/img/1.png',
         'https://r2.fivemanage.com/t2CWH0ky59Dq9zY3JKBib/Loading/img/2.png',
         'https://r2.fivemanage.com/t2CWH0ky59Dq9zY3JKBib/Loading/img/3.png'
+    ],
+    // Partners, e.g. { name: 'Name', text: 'Short description', logo: 'assets/partners/name.png', link: 'https://...', store: 'https://...' }
+    partners: [
+        { name: 'MD Development', text: 'FiveM vývojář', logo: 'https://cdn.discordapp.com/icons/1388559434166308966/a93213f41ff76586e216978a8d310378.webp?size=1024', link: 'https://discord.gg/NztDMddkWN', store: 'https://www.mddevelopment.store/' }
     ]
 };

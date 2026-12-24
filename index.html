@@ -10,11 +10,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="loader" id="loader" role="status" aria-label="Načítání">
+    <div class="loader-mark"><img src="assets/logo.png" alt=""><img class="fill" src="assets/logo.png" alt=""></div>
+    <p class="loader-name" aria-hidden="true">San Andreas</p>
+    <div class="loader-bar"><i></i></div>
+    <b class="loader-count" id="loader-count" aria-hidden="true">0 %</b>
+</div>
 <header class="nav" id="nav">
     <div class="bar">
         <a class="logo" href="./" aria-label="San Andreas RP, úvod"><img src="assets/logo.png" alt="San Andreas RP"></a>
         <div class="desk">
             <nav class="links" aria-label="Hlavní">
+                <a href="./">Domů</a>
                 <a href="pravidla">Pravidla</a>
                 <a href="zakony">Zákoník</a>
             </nav>
@@ -26,6 +33,7 @@
 </header>
 <div class="sheet" id="sheet">
     <nav class="links" aria-label="Menu">
+        <a href="./">Domů</a>
         <a href="pravidla">Pravidla</a>
         <a href="zakony">Zákoník</a>
     </nav>
@@ -35,18 +43,26 @@
     </div>
 </div>
 <main id="view" tabindex="-1"></main>
-<footer>San Andreas RP není spojený s Rockstar Games ani Take-Two.</footer>
+<footer>
+    <div class="foot-row">
+        <a class="logo" href="./" aria-label="Domů"><img src="assets/logo.png" alt=""><b>San Andreas RP</b></a>
+        <p>© 2026 San Andreas RP. Všechna práva vyhrazena.</p>
+        <nav><a href="pravidla">Pravidla</a><a href="zakony">Zákoník</a><button type="button" data-act="discord">Discord</button></nav>
+    </div>
+    <p class="legal">San Andreas RP není spojený s Rockstar Games ani Take-Two.</p>
+</footer>
 
 <div class="cloudy" id="cloudy">
     <div class="bubble" id="bubble" role="status"><p id="say"></p><button type="button" id="hush" aria-label="Zavřít bublinu"><i class="fa-solid fa-xmark"></i></button></div>
     <button type="button" class="buddy" id="buddy" aria-label="Cloudy, řekni něco"><img id="face" src="assets/img_idle.png" alt="Cloudy"></button>
 </div>
-<div class="toast" id="toast" role="status"></div>
+<div class="notifies" id="notifies" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
 <script src="rules.js"></script>
 <script src="charges.js"></script>
 <script src="laws.js"></script>
+<script src="postals.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
