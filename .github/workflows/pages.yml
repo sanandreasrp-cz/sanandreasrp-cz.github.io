@@ -1,0 +1,50 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Fetch team from Discord
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_INVITE: Y3PRBNdpMM
+          DISCORD_ROLES: ${{ vars.DISCORD_ROLES || '1567045040570765382,1567045041804026000,1567045043112378429,1567045044031062066,1567045045222383708,1567045046287474760,1567045047319404605,1567045048514773102,1567045049563488276,1567045050527912078,1567045051991982140' }}
+        run: node team.js
+      - name: Prepare files
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          mkdir ../site
+          cp -r index.html style.css app.js config.js rules.js charges.js laws.js team.json assets demo ../site/
+          sed -i "s#<base href=\"/\">#<base href=\"$BASE/\">#" ../site/index.html
+          cp ../site/index.html ../site/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ../site
+      - uses: actions/deploy-pages@v4
+        id: deploy

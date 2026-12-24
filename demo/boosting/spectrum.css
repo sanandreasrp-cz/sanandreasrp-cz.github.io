@@ -1,0 +1,264 @@
+/* =====================================================================
+   Spectrum UI — drop-in stylesheet (plain CSS, no build step, any framework)
+   Three variants, one component vocabulary:
+     .sp-glass  translucent dark glass over a live background (menus, lists)
+     .sp-panel  opaque near-black app shell (dashboards, full-screen apps)
+     .sp-hud    neon monospace overlay (readouts, radars, crosshairs)
+   Usage: add .sp-root + a variant class on the container (or <body>), then use
+   .sp-* component classes. Everything reads from --sp-* variables, so any
+   token can be overridden per project.
+   Fonts (optional, add to <head>):
+     Rubik 300..900 (glass) · Roboto 100..900 (panel) · monospace (hud)
+   Icons: Font Awesome 6 (glass) / lucide (panel) — both work, 14–16px.
+   ===================================================================== */
+
+/* ---------- 1. Tokens ------------------------------------------------ */
+.sp-root{
+  --sp-ease:cubic-bezier(.4,0,.2,1);
+  --sp-dur:.3s; --sp-dur-fast:.2s;
+  --sp-success:#878787; --sp-danger:#767676; --sp-warn:#cacaca;
+  --sp-text:#ffffff; --sp-text-2:rgba(255,255,255,.75); --sp-text-3:rgba(255,255,255,.5); --sp-text-4:rgba(255,255,255,.3);
+  --sp-r-sm:4px; --sp-r:6px; --sp-r-lg:12px;
+  font-family:'Allo', system-ui, sans-serif;
+  color:var(--sp-text);
+  box-sizing:border-box;
+}
+.sp-root *,.sp-root *::before,.sp-root *::after{box-sizing:border-box}
+
+/* Glass variant — emote-menu look */
+.sp-glass{
+  --sp-font:'Rubik',system-ui,sans-serif;
+  --sp-bg:rgba(0,0,0,.5);          /* side rails, big translucent areas */
+  --sp-bg-2:rgba(0,0,0,.3);        /* scroll/content area */
+  --sp-bg-bar:rgba(0,0,0,.6);      /* header bars */
+  --sp-surface:#212121;             /* rows, tiles */
+  --sp-surface-hover:rgba(33,33,33,.95);
+  --sp-field:rgba(255,255,255,.1);
+  --sp-overlay:rgba(11,11,11,.98);  /* modals */
+  --sp-border:rgba(255,255,255,.12);
+  --sp-border-2:rgba(255,255,255,.2);
+  --sp-border-3:rgba(255,255,255,.15);
+  --sp-shadow:0 2px 8px rgba(0,0,0,.15);
+  --sp-shadow-raised:0 4px 16px rgba(0,0,0,.25);
+  --sp-shadow-pop:0 4px 12px rgba(0,0,0,.4);
+  --sp-shadow-modal:0 20px 60px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);
+  --sp-fs:14px; --sp-fs-sm:12px; --sp-fs-xs:11px;
+}
+
+/* Panel variant — shadcn-dark app look */
+.sp-panel{
+  --sp-font:'Rubik',system-ui,sans-serif;
+  --sp-bg:#000000; --sp-bg-2:#000000; --sp-bg-bar:#000000;
+  --sp-card:#171717;
+  --sp-surface:#151515;             /* cards, rows */
+  --sp-surface-hover:#1a1a1a;
+  --sp-field:#1a1a1a;
+  --sp-overlay:rgba(0,0,0,.95);
+  --sp-border:#373737;              /* hard borders on cards/inputs */
+  --sp-border-2:rgba(255,255,255,.1);/* soft dividers */
+  --sp-border-3:#2a2a2a;
+  --sp-text:#fafafa; --sp-text-2:#a1a1a1; --sp-text-3:#a0a0a0; --sp-text-4:#717171;
+  --sp-primary:#e5e5e5; --sp-primary-fg:#171717; --sp-ring:#737373;
+  --sp-danger-solid:#464646; --sp-danger-solid-hover:#3b3b3b; --sp-danger-bg:#1b1b1b; --sp-danger-fg:#6b6b6b;
+  --sp-success-bg:#1e1e1e; --sp-success-fg:#7f7f7f;
+  --sp-r-sm:4px; --sp-r:8px; --sp-r-lg:16px;
+  --sp-shadow:none; --sp-shadow-raised:0 1px 2px rgba(0,0,0,.4);
+  --sp-shadow-pop:0 4px 12px rgba(0,0,0,.5);
+  --sp-shadow-modal:0 25px 50px -12px rgba(0,0,0,.6);
+  --sp-fs:14px; --sp-fs-sm:12px; --sp-fs-xs:12px;
+  background:var(--sp-bg);
+}
+
+/* HUD variant — radar-gun look */
+.sp-hud{
+  --sp-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sp-hud-ok:#898989; --sp-hud-bad:#777777;
+  --sp-hud-color:var(--sp-hud-ok);
+  --sp-hud-glow:#8989894d; --sp-hud-shadow:#898989cc;
+  --sp-hud-overlay:#0000004d;
+  --sp-hud-r:10px; --sp-hud-r-sm:3px;
+  --sp-hud-fs:18px; --sp-hud-pad:20px;
+  --sp-hud-bracket:40px; --sp-hud-line:2px; --sp-hud-offset:8px;
+  --sp-hud-w:500px; --sp-hud-h:375px;
+  --sp-bg:transparent;
+}
+.sp-hud.is-alert,.sp-hud .is-alert{--sp-hud-color:var(--sp-hud-bad);--sp-hud-glow:#7777774d;--sp-hud-shadow:#777777cc}
+
+/* ---------- 2. Base --------------------------------------------------- */
+.sp-root{font-size:var(--sp-fs);line-height:1.4;-webkit-font-smoothing:antialiased}
+.sp-root button{font-family:inherit}
+.sp-root button:focus,.sp-root button:focus-visible,.sp-root button:active{outline:none;box-shadow:none}
+.sp-root ::selection{background:rgba(255,255,255,.2)}
+
+/* Scrollbars: glass hides them, panel shows a slim pill */
+.sp-glass,.sp-glass *{scrollbar-width:none;-ms-overflow-style:none}
+.sp-glass *::-webkit-scrollbar{display:none}
+.sp-panel *{scrollbar-width:thin;scrollbar-color:#373737 transparent}
+.sp-panel *::-webkit-scrollbar{width:8px;height:8px}
+.sp-panel *::-webkit-scrollbar-track{background:transparent}
+.sp-panel *::-webkit-scrollbar-thumb{background:#373737;border-radius:9999px;min-height:50px}
+
+/* Type helpers */
+.sp-title{font-size:20px;font-weight:600;letter-spacing:.3px;color:var(--sp-text)}
+.sp-h1{font-size:24px;font-weight:700;color:var(--sp-text)}
+.sp-label{font-size:var(--sp-fs);font-weight:500;color:var(--sp-text)}
+.sp-sub{font-size:var(--sp-fs-xs);font-weight:400;color:var(--sp-text-2);line-height:1.2}
+.sp-muted{color:var(--sp-text-3)}
+.sp-caps{font-size:var(--sp-fs-xs);letter-spacing:.1em;text-transform:none;color:var(--sp-text-3)}
+
+/* ---------- 3. Layout shells ----------------------------------------- */
+.sp-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sp-stage>*{pointer-events:auto}
+.sp-shell{display:flex;height:100%;width:100%;overflow:hidden}
+.sp-sidebar{display:flex;flex-direction:column;width:320px;height:100%;padding:12px;background:var(--sp-bg);border-right:1px solid transparent;gap:16px;overflow-y:auto}
+.sp-rail{display:flex;flex-direction:column;width:70px;padding:9px;background:var(--sp-bg);border-left:1px solid transparent;gap:6px;position:relative}
+.sp-rail.is-right{border-left:0;border-right:1px solid transparent}
+.sp-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--sp-bg-bar);border-bottom:2px solid var(--sp-border-2);box-shadow:none}
+.sp-panel .sp-topbar{border-bottom:1px solid transparent;box-shadow:none;padding:12px}
+.sp-content{flex:1;min-width:0;padding:9px 9px 21px;overflow-y:auto;background:var(--sp-bg-2);position:relative}
+.sp-panel .sp-content{padding:16px 16px 100px}
+.sp-list{display:grid;grid-template-columns:1fr;gap:6px}
+.sp-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.sp-grid.is-tight{gap:12px}
+.sp-stack{display:flex;flex-direction:column;gap:12px}
+.sp-row-flex{display:flex;align-items:center;gap:8px}
+.sp-between{display:flex;align-items:center;justify-content:space-between}
+
+/* Floating app window (panel): big rounded frame centred on screen */
+.sp-window{width:100%;max-width:80rem;height:80vh;border-radius:var(--sp-r-lg);overflow:hidden;
+  border:1px solid transparent;box-shadow:none;
+  background:linear-gradient(135deg,var(--sp-bg) 0%,var(--sp-bg) 50%,rgba(38,38,38,.2) 100%);
+  animation:sp-scale-in var(--sp-dur) var(--sp-ease)}
+/* Floating glass window */
+.sp-glass .sp-window{background:var(--sp-bg);border:1px solid transparent;backdrop-filter:none;max-width:none;height:auto}
+
+/* ---------- 4. Surfaces ---------------------------------------------- */
+.sp-card{background:var(--sp-surface);border:1px solid transparent;border-radius:var(--sp-r);padding:12px;box-shadow:none;overflow:hidden}
+.sp-card.is-hover{transition:all var(--sp-dur) var(--sp-ease)}
+.sp-card.is-hover:hover{border-color:var(--sp-border-2);box-shadow:none;transform:translateY(-1px)}
+.sp-card-media{display:block;width:calc(100% + 24px);margin:-12px -12px 12px;height:176px;object-fit:cover}
+.sp-inset{background:var(--sp-field);border:1px solid transparent;border-radius:var(--sp-r-sm);padding:2px 8px}
+
+/* Row (list item) — 50px, name + sub on left, actions on right */
+.sp-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:50px;padding:12px 16px;
+  background:var(--sp-surface);border:1px solid transparent;border-radius:var(--sp-r);box-shadow:none;
+  cursor:pointer;color:var(--sp-text);transition:all var(--sp-dur) var(--sp-ease);animation:sp-fade-in .3s ease-out}
+.sp-item:hover{background:var(--sp-surface-hover);border-color:var(--sp-border-2);box-shadow:none}
+.sp-item.is-active{background:var(--sp-surface-hover);border-color:var(--sp-border-2);color:#ffffff}
+.sp-item-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.sp-item-name{color:#ffffff;font-size:14px;font-weight:600;line-height:1.2;margin-bottom:2px}
+
+/* Square tile button (rail/tabs) */
+.sp-tile{width:50px;height:50px;min-width:50px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:var(--sp-surface);border:1px solid transparent;border-radius:var(--sp-r);color:var(--sp-text-3);
+  font-size:16px;cursor:pointer;box-shadow:none;position:relative;transition:all var(--sp-dur) var(--sp-ease)}
+.sp-tile:hover,.sp-tile.is-active{background:var(--sp-surface-hover);border-color:var(--sp-border-2);color:#ffffff;font-weight:600;box-shadow:none}
+
+/* Icon chip: small rounded square with tinted background */
+.sp-icon{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:var(--sp-r-sm);
+  background:linear-gradient(135deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.05) 100%);color:var(--sp-text-3);font-size:14px}
+.sp-icon.is-sm{width:28px;height:28px;border-radius:var(--sp-r)}
+.sp-icon.is-danger{background:var(--sp-danger-bg,rgba(118,118,118,.15));color:var(--sp-danger-fg,var(--sp-danger))}
+.sp-icon.is-success{background:var(--sp-success-bg,rgba(135,135,135,.15));color:var(--sp-success-fg,var(--sp-success))}
+
+/* ---------- 5. Controls ---------------------------------------------- */
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;
+  font-size:14px;font-weight:600;color:var(--sp-text);background:var(--sp-surface);border:1px solid transparent;
+  border-radius:var(--sp-r);cursor:pointer;white-space:nowrap;transition:all var(--sp-dur-fast) var(--sp-ease)}
+.sp-btn:hover{background:var(--sp-surface-hover);border-color:var(--sp-border-2)}
+.sp-btn:active{transform:scale(.98)}
+.sp-btn:disabled{opacity:.5;pointer-events:none}
+.sp-btn.is-block{width:100%}
+.sp-btn.is-primary{background:var(--sp-primary,#ffffff);color:var(--sp-primary-fg,#111111);border-color:transparent}
+.sp-btn.is-primary:hover{filter:brightness(.92)}
+.sp-btn.is-success{background:rgba(135,135,135,.15);color:var(--sp-success);border-color:rgba(135,135,135,.4)}
+.sp-btn.is-success:hover{background:rgba(135,135,135,.25);border-color:rgba(135,135,135,.6)}
+.sp-btn.is-danger{background:rgba(118,118,118,.15);color:var(--sp-danger);border-color:rgba(118,118,118,.4)}
+.sp-btn.is-danger:hover{background:rgba(118,118,118,.25);border-color:rgba(118,118,118,.6)}
+.sp-panel .sp-btn.is-danger{background:var(--sp-danger-solid);border-color:var(--sp-danger-solid);color:#ffffff}
+.sp-panel .sp-btn.is-danger:hover{background:var(--sp-danger-solid-hover);border-color:var(--sp-danger-solid-hover)}
+.sp-btn.is-ghost{background:transparent;border-color:transparent;color:var(--sp-text-2)}
+.sp-btn.is-ghost:hover{background:rgba(255,255,255,.06);color:#ffffff}
+.sp-btn.is-sm{height:32px;padding:0 12px;font-size:14px}
+.sp-btn.is-modal{padding:12px 28px;height:auto}
+
+.sp-iconbtn{background:none;border:0;padding:8px;border-radius:var(--sp-r-sm);color:var(--sp-text-4);font-size:14px;cursor:pointer;transition:color .2s ease}
+.sp-iconbtn:hover{color:rgba(255,255,255,.9)}
+.sp-iconbtn.is-on{color:rgba(255,255,255,.9)}
+.sp-iconbtn.is-fav.is-on{color:var(--sp-warn)}
+
+.sp-field{position:relative;display:flex;align-items:center}
+.sp-field>i,.sp-field>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--sp-text-3);pointer-events:none;font-size:15px}
+.sp-field.is-icon-right>i,.sp-field.is-icon-right>svg{left:auto;right:16px}
+.sp-input{width:100%;height:40px;padding:0 14px;background:var(--sp-field);border:1px solid transparent;border-radius:var(--sp-r);
+  color:var(--sp-text);font:inherit;font-size:15px;outline:none;transition:all var(--sp-dur) ease}
+.sp-glass .sp-input{height:auto;padding:15px 43px 15px 14px;border-color:var(--sp-border-2)}
+.sp-field>i~.sp-input,.sp-field>svg~.sp-input{padding-left:36px}
+.sp-input::placeholder{color:var(--sp-text-3)}
+.sp-input:focus{border-color:var(--sp-primary,rgba(255,255,255,.45));background:rgba(255,255,255,.14)}
+.sp-panel .sp-input:focus{background:var(--sp-field);box-shadow:none}
+
+.sp-switch{position:relative;width:40px;height:22px;border-radius:9999px;background:var(--sp-surface);border:1px solid transparent;cursor:pointer;transition:all var(--sp-dur-fast) var(--sp-ease);flex-shrink:0}
+.sp-switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--sp-text-3);transition:all var(--sp-dur-fast) var(--sp-ease)}
+.sp-switch.is-on{background:rgba(135,135,135,.2);border-color:rgba(135,135,135,.5)}
+.sp-switch.is-on::after{left:20px;background:var(--sp-success)}
+
+.sp-range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:9999px;background:var(--sp-border);outline:none}
+.sp-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--sp-bg);border:1px solid transparent;box-shadow:none;cursor:pointer;transition:box-shadow .15s}
+.sp-range::-webkit-slider-thumb:hover{box-shadow:none}
+
+/* ---------- 6. Feedback & overlays ----------------------------------- */
+.sp-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;font-size:14px;font-weight:500;color:#ffffff;background:var(--sp-danger-solid,#6b6b6b);border-radius:var(--sp-r-sm)}
+.sp-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;font-size:14px;color:var(--sp-text);background:var(--sp-surface);border:1px solid transparent;border-radius:9999px}
+.sp-key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;padding:4px 10px;font-size:14px;font-weight:600;color:#ffffff;background:rgba(255,255,255,.12);border:1px solid transparent;border-radius:var(--sp-r-sm)}
+
+.sp-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);animation:sp-fade-in .2s ease-out}
+.sp-glass .sp-backdrop{background:transparent;pointer-events:none}
+.sp-modal{position:relative;min-width:350px;max-width:calc(100vw - 32px);padding:30px;text-align:center;pointer-events:auto;
+  background:var(--sp-overlay);border:1px solid transparent;border-radius:var(--sp-r-lg);box-shadow:none;
+  animation:sp-scale-in var(--sp-dur) var(--sp-ease)}
+.sp-panel .sp-modal{text-align:left;padding:24px;border-color:rgba(255,255,255,.1)}
+.sp-modal-title{font-size:20px;font-weight:600;letter-spacing:.3px;color:#ffffff;margin:0 0 12px}
+.sp-modal-text{font-size:14px;line-height:1.5;color:var(--sp-text-2);margin:0 0 25px}
+.sp-modal-actions{display:flex;gap:12px;justify-content:center}
+.sp-panel .sp-modal-actions{justify-content:flex-end}
+.sp-modal-close{position:absolute;top:16px;right:16px;opacity:.7;background:none;border:0;color:var(--sp-text);cursor:pointer;transition:opacity .15s}
+.sp-modal-close:hover{opacity:1}
+
+.sp-toast{position:fixed;right:20px;bottom:20px;z-index:10000;display:flex;align-items:center;gap:8px;padding:8px 12px;
+  background:rgba(21,21,21,.9);border:1px solid transparent;border-radius:var(--sp-r);animation:sp-slide-bottom .3s ease-out}
+.sp-tip{position:absolute;top:50%;transform:translateY(-50%);z-index:1000;padding:8px 12px;white-space:nowrap;pointer-events:none;
+  font-size:14px;font-weight:500;color:#ffffff;background:rgba(0,0,0,.98);border:1px solid transparent;border-radius:var(--sp-r);box-shadow:none}
+.sp-empty{text-align:center;padding:40px;color:var(--sp-text-3);font-size:14px}
+.sp-empty i,.sp-empty svg{display:block;margin:0 auto 10px;font-size:24px;opacity:.5}
+.sp-panel .sp-empty i,.sp-panel .sp-empty svg{font-size:48px;color:var(--sp-text-3)}
+.sp-spinner{width:48px;height:48px;border-radius:50%;border:4px solid rgba(229,229,229,.2);border-top-color:var(--sp-primary,#ffffff);animation:sp-spin 1s linear infinite}
+.sp-divider{height:1px;background:var(--sp-border-2);border:0;margin:0}
+
+/* ---------- 7. HUD primitives --------------------------------------- */
+.sp-hud-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;font-family:'Allo', system-ui, sans-serif;font-weight:700}
+.sp-hud-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--sp-hud-w);height:var(--sp-hud-h);
+  border-radius:var(--sp-hud-r);background:var(--sp-hud-overlay);border:2px solid var(--sp-hud-color);box-shadow:none;transition:border-color .2s,box-shadow .2s}
+.sp-hud-bracket{position:absolute;width:var(--sp-hud-bracket);height:var(--sp-hud-bracket);border-radius:var(--sp-hud-r-sm);border:0 solid var(--sp-hud-color)}
+.sp-hud-bracket.tl{top:var(--sp-hud-offset);left:var(--sp-hud-offset);border-left-width:var(--sp-hud-line);border-top-width:var(--sp-hud-line)}
+.sp-hud-bracket.tr{top:var(--sp-hud-offset);right:var(--sp-hud-offset);border-right-width:var(--sp-hud-line);border-top-width:var(--sp-hud-line)}
+.sp-hud-bracket.bl{bottom:var(--sp-hud-offset);left:var(--sp-hud-offset);border-left-width:var(--sp-hud-line);border-bottom-width:var(--sp-hud-line)}
+.sp-hud-bracket.br{bottom:var(--sp-hud-offset);right:var(--sp-hud-offset);border-right-width:var(--sp-hud-line);border-bottom-width:var(--sp-hud-line)}
+.sp-hud-cross{position:absolute;top:50%;left:50%;width:40px;height:40px;transform:translate(-50%,-50%)}
+.sp-hud-cross::before,.sp-hud-cross::after{content:"";position:absolute;background:var(--sp-hud-color)}
+.sp-hud-cross::before{left:0;right:0;top:50%;height:var(--sp-hud-line);transform:translateY(-50%)}
+.sp-hud-cross::after{top:0;bottom:0;left:50%;width:var(--sp-hud-line);transform:translateX(-50%)}
+.sp-hud-dot{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;transform:translate(-50%,-50%);background:var(--sp-hud-color)}
+.sp-hud-read{position:absolute;font-size:var(--sp-hud-fs);color:var(--sp-hud-color);text-shadow:none;transition:color .2s}
+.sp-hud-read.tl{top:var(--sp-hud-pad);left:var(--sp-hud-pad)}
+.sp-hud-read.tr{top:var(--sp-hud-pad);right:var(--sp-hud-pad)}
+.sp-hud-read.bl{bottom:var(--sp-hud-pad);left:var(--sp-hud-pad)}
+.sp-hud-read.br{bottom:var(--sp-hud-pad);right:var(--sp-hud-pad)}
+
+/* ---------- 8. Motion ------------------------------------------------ */
+@keyframes sp-fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sp-scale-in{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@keyframes sp-slide-in{from{opacity:0;transform:translateY(-50%) translateX(50px) scale(.95)}to{opacity:1;transform:translateY(-50%) translateX(0) scale(1)}}
+@keyframes sp-slide-bottom{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes sp-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp-root *{animation-duration:.01ms!important;transition-duration:.01ms!important}}

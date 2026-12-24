@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>San Andreas RP</title>
+<meta name="description" content="Český FiveM roleplay server.">
+<link rel="stylesheet" href="assets/fa/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+    <div class="bar">
+        <a class="logo" href="./" aria-label="San Andreas RP, úvod"><img src="assets/logo.png" alt="San Andreas RP"></a>
+        <div class="desk">
+            <nav class="links" aria-label="Hlavní">
+                <a href="pravidla">Pravidla</a>
+                <a href="zakony">Zákoník</a>
+            </nav>
+            <button type="button" class="btn outline" data-act="discord"><i class="fa-brands fa-discord"></i>Discord</button>
+            <button type="button" class="btn primary" data-act="connect">Hrát teď</button>
+        </div>
+        <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i><i></i></button>
+    </div>
+</header>
+<div class="sheet" id="sheet">
+    <nav class="links" aria-label="Menu">
+        <a href="pravidla">Pravidla</a>
+        <a href="zakony">Zákoník</a>
+    </nav>
+    <div class="sheet-actions">
+        <button type="button" class="btn outline" data-act="discord"><i class="fa-brands fa-discord"></i>Discord</button>
+        <button type="button" class="btn primary" data-act="connect">Hrát teď</button>
+    </div>
+</div>
+<main id="view" tabindex="-1"></main>
+<footer>San Andreas RP není spojený s Rockstar Games ani Take-Two.</footer>
+
+<div class="cloudy" id="cloudy">
+    <div class="bubble" id="bubble" role="status"><p id="say"></p><button type="button" id="hush" aria-label="Zavřít bublinu"><i class="fa-solid fa-xmark"></i></button></div>
+    <button type="button" class="buddy" id="buddy" aria-label="Cloudy, řekni něco"><img id="face" src="assets/img_idle.png" alt="Cloudy"></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="rules.js"></script>
+<script src="charges.js"></script>
+<script src="laws.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

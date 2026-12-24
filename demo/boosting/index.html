@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EC_Boosting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mono/fa/css/all.min.css">
+    <link rel="stylesheet" href="spectrum.css">
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mono/theme.css">
+</head>
+<body>
+    <div id="boosting-app" class="sp-root sp-panel sp-window" style="display: none;">
+        <div class="screen">
+            <header class="status-bar sp-topbar">
+                <div class="brand">
+                    <span class="sp-icon"><i class="fas fa-car-burst"></i></span>
+                    <div class="brand-text">
+                        <span class="brand-name">Boosting</span>
+                        <span class="brand-sub" id="pageTitle">Boostings</span>
+                    </div>
+                </div>
+                <div class="status-right">
+                    <span class="level-chip sp-pill" id="levelChip"></span>
+                    <button class="btn-close sp-btn is-ghost is-sm" id="closeBtn" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+                </div>
+            </header>
+
+            <div class="pages">
+                <section class="page" id="pageBoosting">
+                    <div class="column sp-content" id="boostMain">
+                        <div id="activeSection" class="active-section hidden"></div>
+
+                        <div class="section-head">
+                            <h1 data-locale="ui_contracts">Contracts</h1>
+                            <p class="sub" id="refreshText"></p>
+                        </div>
+                        <div class="contracts sp-grid is-tight" id="contractList"></div>
+                    </div>
+
+                    <aside class="column crew-panel sp-sidebar" id="crewPanel">
+                        <div class="section-head row">
+                            <h2 data-locale="ui_crew">Crew</h2>
+                            <span class="crew-count sp-pill" id="crewCount"></span>
+                        </div>
+                        <p class="sub" id="yourId"></p>
+                        <p class="sub hidden" id="splitHint" data-locale="ui_split_hint">The payout is split equally between crew members.</p>
+                        <div class="member-list" id="memberList"></div>
+                        <p class="sub hidden" id="crewLockedNote" data-locale="ui_crew_locked">The crew is locked during a contract.</p>
+
+                        <div class="invite-box hidden" id="inviteRow">
+                            <div class="invite-row">
+                                <input class="sp-input" id="inviteInput" type="text" inputmode="numeric" maxlength="5" autocomplete="off" data-placeholder="ui_invite_placeholder" placeholder="Player ID">
+                                <button class="sp-btn is-primary" id="inviteBtn" type="button" data-locale="ui_invite">Invite</button>
+                            </div>
+                            <div class="nearby-list" id="nearbyList"></div>
+                        </div>
+
+                        <button class="sp-btn is-block hidden" id="leaveBtn" type="button"><i class="fas fa-right-from-bracket"></i> <span data-locale="ui_leave_crew">Leave crew</span></button>
+
+                        <div class="hidden" id="invitesBox">
+                            <div class="section-title sp-caps" data-locale="ui_invites">Invites</div>
+                            <div class="invite-list" id="inviteList"></div>
+                        </div>
+                    </aside>
+                </section>
+
+                <section class="page" id="pageProfile">
+                    <div class="column sp-sidebar profile-side">
+                        <div class="profile-card sp-card">
+                            <div class="avatar-wrap">
+                                <div class="avatar avatar-fill" id="levelBadge">1</div>
+                                <span class="avatar-level hidden" id="avatarLevel"></span>
+                            </div>
+                            <div class="profile-name" id="profileName"></div>
+                            <div class="level-label"><span data-locale="ui_level">Level</span> <span id="profileLevel">1</span></div>
+                            <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+                            <span class="xp-text" id="xpText"></span>
+                            <button class="sp-btn is-block" id="editProfileBtn" type="button"><i class="fas fa-pen"></i> <span data-locale="ui_edit_profile">Edit profile</span></button>
+                        </div>
+                    </div>
+
+                    <div class="column sp-content">
+                        <div class="section-title sp-caps" data-locale="ui_statistics">Statistics</div>
+                        <div class="stats-grid">
+                            <div class="stat sp-card"><i class="fas fa-circle-check"></i><span class="stat-value" id="statCompleted">0</span><span class="stat-label" data-locale="ui_completed">Completed</span></div>
+                            <div class="stat sp-card"><i class="fas fa-circle-xmark"></i><span class="stat-value" id="statFailed">0</span><span class="stat-label" data-locale="ui_failed">Failed</span></div>
+                            <div class="stat sp-card"><i class="fas fa-percent"></i><span class="stat-value" id="statRate">0%</span><span class="stat-label" data-locale="ui_success_rate">Success rate</span></div>
+                            <div class="stat sp-card"><i class="fas fa-sack-dollar"></i><span class="stat-value" id="statEarned">$0</span><span class="stat-label" data-locale="ui_earned">Earned</span></div>
+                        </div>
+
+                        <div class="section-title sp-caps" data-locale="ui_classes">Vehicle classes</div>
+                        <div class="class-list" id="classList"></div>
+                    </div>
+                </section>
+            </div>
+
+            <nav class="dock sp-rail">
+                <button class="dock-item sp-tile" type="button" data-page="boosting">
+                    <span class="dock-icon"><i class="fas fa-car-burst"></i></span>
+                    <span class="tooltip sp-tip" data-locale="ui_tab_boostings">Boostings</span>
+                </button>
+                <button class="dock-item sp-tile" type="button" data-page="profile">
+                    <span class="dock-icon avatar-fill" id="dockProfileIcon"><i class="fas fa-user"></i></span>
+                    <span class="tooltip sp-tip" data-locale="ui_tab_profile">Profile</span>
+                </button>
+            </nav>
+
+            <div class="modal-overlay login-screen sp-backdrop" id="loginScreen">
+                <button class="btn-close login-close sp-btn is-ghost is-sm" id="loginCloseBtn" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+                <div class="modal-card login-card sp-modal">
+                    <div class="login-head">
+                        <div class="login-title sp-title" data-locale="ui_login_title">Welcome to Boosting</div>
+                        <p class="modal-text sp-sub" data-locale="ui_login_text">Set up your profile to continue.</p>
+                    </div>
+                    <div class="modal-body field-stack">
+                        <div class="login-avatar avatar avatar-fill" id="loginAvatar"></div>
+                        <label class="field">
+                            <span class="field-label sp-sub" data-locale="ui_login_name">Nickname</span>
+                            <input class="sp-input" id="loginUsername" type="text" autocomplete="off" data-placeholder="ui_login_name_placeholder" placeholder="Your name">
+                        </label>
+                        <label class="field">
+                            <span class="field-label sp-sub" data-locale="ui_login_avatar">Profile picture (image link)</span>
+                            <input class="sp-input" id="loginAvatarInput" type="text" autocomplete="off" data-placeholder="ui_avatar_placeholder" placeholder="https://...">
+                        </label>
+                        <p class="modal-text sp-sub" data-locale="ui_login_hint">Your name is required. Without a picture a default one is used. Imgur links work.</p>
+                        <p class="login-error hidden" id="loginError"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="sp-btn is-primary is-block" id="loginSaveBtn" type="button" data-locale="ui_login_continue">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-overlay sp-backdrop" id="profileModal">
+                <div class="modal-card sp-modal">
+                    <div class="modal-header sp-modal-title"><span data-locale="ui_edit_profile">Edit profile</span></div>
+                    <div class="modal-body field-stack">
+                        <label class="field">
+                            <span class="field-label sp-sub" data-locale="ui_username">Username</span>
+                            <input class="sp-input" id="usernameInput" type="text" autocomplete="off" data-placeholder="ui_username_placeholder" placeholder="Default name">
+                        </label>
+                        <label class="field">
+                            <span class="field-label sp-sub" data-locale="ui_avatar_url">Profile picture link</span>
+                            <input class="sp-input" id="avatarInput" type="text" autocomplete="off" data-placeholder="ui_avatar_placeholder" placeholder="https://...">
+                        </label>
+                        <p class="modal-text sp-sub" data-locale="ui_profile_hint">Leave a field empty to use the default.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="sp-btn" id="profileCancelBtn" type="button" data-locale="ui_back">Back</button>
+                        <button class="sp-btn is-primary" id="profileSaveBtn" type="button" data-locale="ui_save">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-overlay sp-backdrop" id="confirmModal">
+                <div class="modal-card sp-modal">
+                    <div class="modal-header sp-modal-title"><span data-locale="ui_confirm_title">Cancel contract</span></div>
+                    <div class="modal-body"><p class="modal-text sp-sub" data-locale="ui_confirm_text">The vehicle will be removed and you will lose XP.</p></div>
+                    <div class="modal-footer">
+                        <button class="sp-btn" id="confirmNoBtn" type="button" data-locale="ui_back">Back</button>
+                        <button class="sp-btn is-danger" id="confirmYesBtn" type="button" data-locale="ui_confirm">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="mock.js"></script>
+    <script src="script.js"></script>
+    <script>window.startDemo()</script>
+<script>
+(function () {
+    var menu = null;
+    var owner = null;
+
+    function close() {
+        if (menu) menu.remove();
+        menu = null;
+        owner = null;
+    }
+
+    function choose(select, index) {
+        close();
+        if (select.selectedIndex === index) return;
+        var setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set;
+        setter.call(select, select.options[index].value);
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function open(select) {
+        close();
+        owner = select;
+        menu = document.createElement('div');
+        menu.className = 'mono-menu';
+        ['mousedown', 'mouseup', 'click'].forEach(function (type) {
+            menu.addEventListener(type, function (e) { e.stopPropagation(); });
+        });
+
+        Array.prototype.forEach.call(select.options, function (option, index) {
+            var item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'mono-item' + (index === select.selectedIndex ? ' on' : '');
+            item.textContent = option.textContent;
+            item.disabled = option.disabled;
+            item.addEventListener('click', function () { choose(select, index); });
+            menu.appendChild(item);
+        });
+
+        document.body.appendChild(menu);
+
+        var box = select.getBoundingClientRect();
+        var height = Math.min(menu.scrollHeight, 280);
+        var below = window.innerHeight - box.bottom > height + 12;
+        menu.style.minWidth = box.width + 'px';
+        menu.style.left = Math.max(8, Math.min(box.left, window.innerWidth - menu.offsetWidth - 8)) + 'px';
+        menu.style.top = (below ? box.bottom + 6 : Math.max(8, box.top - height - 6)) + 'px';
+    }
+
+    document.addEventListener('mousedown', function (e) {
+        var select = e.target.closest && e.target.closest('select');
+        if (select && !select.multiple && select.size <= 1 && !select.disabled) {
+            e.preventDefault();
+            if (owner === select) close();
+            else {
+                select.focus();
+                open(select);
+            }
+            return;
+        }
+        if (menu && !menu.contains(e.target)) close();
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+        if (menu && e.key === 'Escape') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            close();
+        } else if (!menu && e.target.tagName === 'SELECT' && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            open(e.target);
+        }
+    }, true);
+
+    document.addEventListener('scroll', function (e) {
+        if (menu && e.target !== menu) close();
+    }, true);
+    window.addEventListener('resize', close);
+    window.addEventListener('message', function (e) {
+        if (e.data && e.data.action === 'close') close();
+    });
+
+    new MutationObserver(function () {
+        if (owner && (!owner.isConnected || !owner.getClientRects().length)) close();
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class'] });
+})();
+</script>
+</body>
+</html>

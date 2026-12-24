@@ -1,0 +1,80 @@
+@font-face{font-family:'Allo';src:url(AlloVariable.woff2) format('woff2');font-weight:100 900}
+body{font-family:'Allo',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* mono-controls */
+select:not([multiple]){-webkit-appearance:none!important;appearance:none!important;background:#1c1c1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:40px;padding:0 38px 0 14px!important;font:500 15px Allo,system-ui,sans-serif!important;cursor:pointer}
+select:hover:not(:disabled){background-color:#29292d!important}
+select:disabled{opacity:.4;cursor:not-allowed}
+select option{background:#1c1c1f;color:#fff}
+.mono-menu{position:fixed;z-index:2147483647;max-height:280px;overflow-y:auto;padding:6px;border-radius:12px;background:#1c1c1f;display:flex;flex-direction:column;gap:2px;pointer-events:auto;user-select:none}
+.mono-menu .mono-item{flex:none;border:0;border-radius:8px;background:transparent;color:#fff;font:500 15px Allo,system-ui,sans-serif;text-align:left;white-space:nowrap;padding:9px 12px;cursor:pointer}
+.mono-menu .mono-item:hover{background:#29292d}
+.mono-menu .mono-item.on{background:#fff;color:#000}
+.mono-menu .mono-item:disabled{opacity:.4;cursor:not-allowed}
+.mantine-Select-dropdown,.mantine-MultiSelect-dropdown{background:#1c1c1f!important;border:0!important;border-radius:12px!important;padding:6px!important}
+.mantine-Select-item,.mantine-MultiSelect-item{border-radius:8px!important}
+
+:root{--bg-body:#000;--bg-main:#000;--bg-card-soft:#111113;--bg-card:#111113;--bg-card-hover:#1c1c1f;--border-color:transparent;--border-color-strong:transparent;--font-family:'Allo',system-ui,sans-serif;--bg-screen:#000}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea{border-radius:12px!important;border-color:transparent!important;font-family:Allo,system-ui,sans-serif!important}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:#fff}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#29292d;border-radius:99px}
+/* mono-status-colors */
+:root{--success:#00CC66;--danger:#FF0033;--warning:#FFDD00;--success-bg:#00CC6624;--danger-bg:#FF003324;--warning-bg:#FFDD0024}
+
+/* mono-color: white = main action, grey = hover, blue = selected, green = accept and success, red = danger */
+:root{--accent:#0088ff;--success:#00CC66;--danger:#FF0033;--warning:#FFDD00;--success-bg:#00CC6626;--danger-bg:#FF003326;--warning-bg:#FFDD0026}
+.btn-primary,.btn.primary,.sp-btn-primary,button.primary,.tile.primary{background:#fff!important;color:#000!important}
+.btn-primary *,.btn.primary *,button.primary *,.tile.primary *{color:#000!important}
+.btn:not(:disabled):hover,.icon-btn:hover,.btn-icon:not(.danger):hover,.btn-close:hover,.nav-item:not(.active):hover,.tile:not(.primary):not(:disabled):hover,.menu-tile:not(:disabled):hover,.mono-menu .mono-item:not(.on):hover{background:#29292d!important;color:#fff!important}
+.btn-primary:not(:disabled):hover,.btn.primary:not(:disabled):hover,button.primary:not(:disabled):hover,.tile.primary:not(:disabled):hover{background:#dcdce0!important;color:#000!important}
+.nav-item.active,.sidebar .active,.tab.active,.tabs .active,.segmented button.active,.filter.active,.chip.active,.is-active,.mono-menu .mono-item.on,.btn.primary[data-account],.btn.primary[data-direction],.btn.primary[data-page]{background:#0088ff!important;color:#fff!important}
+.nav-item.active *,.tab.active *,.segmented button.active *,.is-active *,.btn.primary[data-account] *,.btn.primary[data-direction] *{color:#fff!important}
+.switch.on,.switch.active,.toggle.on,.toggle.active,.is-on,.progress-fill,.progress-bar,.bar-fill,.xp-fill,.seek-fill,.battery-fill,.timer-fill,.hold-fill,.heat-fill{background:#0088ff!important}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:#0088ff!important}
+:focus-visible{outline-color:#0088ff!important}
+input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:2px solid #0088ff!important;outline-offset:-2px}
+::selection{background:#0088ff66}
+#yes:not(.btn-danger),#confirmYesBtn:not(.btn-danger),[data-action=confirmYes]:not(.btn-danger),.btn-success,.btn-confirm,.btn-accept{background:#00CC66!important;color:#000!important}
+#yes:not(.btn-danger) *,#confirmYesBtn:not(.btn-danger) *,[data-action=confirmYes]:not(.btn-danger) *,.btn-success *,.btn-accept *{color:#000!important}
+#yes:not(.btn-danger):not(:disabled):hover,#confirmYesBtn:not(.btn-danger):not(:disabled):hover,[data-action=confirmYes]:not(.btn-danger):not(:disabled):hover,.btn-success:not(:disabled):hover,.btn-accept:not(:disabled):hover{background:#00e673!important;color:#000!important}
+.tag.success,.tag-success,.badge-success{background:#00CC6626!important;color:#00CC66!important}
+.status.paid{background:#00CC66!important;color:#000!important}
+.notice-success,.notify-success{border-color:#00CC66!important;color:#00CC66!important}
+.tag.danger,.tag-danger,.badge-danger{background:#FF003326!important;color:#FF0033!important}
+.notice-danger{border-color:#FF0033!important;color:#FF0033!important}
+.tag.warning,.tag-warning{background:#FFDD0026!important;color:#FFDD00!important}
+.bar.in,.dot.in{background:#00CC66!important}.bar.out,.dot.out,.bleed-fill{background:#FF0033!important}
+.btn-danger,.btn.danger,.sp-btn-danger,.btn-delete,.btn-decline,.btn-icon.danger{background:#FF00331f!important;border:1px solid #FF0033!important;color:#FF0033!important}
+.btn-danger *,.btn.danger *,.btn-delete *,.btn-decline *,.btn-icon.danger *{color:inherit!important}
+.btn-danger:not(:disabled):hover,.btn.danger:not(:disabled):hover,.sp-btn-danger:hover,.btn-delete:hover,.btn-decline:hover,.btn-icon.danger:hover{background:#FF003399!important;border-color:#FF0033!important;color:#fff!important}
+
+/* mono-onyx: true black, thin dividers, one radius scale */
+:root{--onyx-bg:#000;--onyx-surface:#0a0a0c;--onyx-input:#101013;--onyx-hover:#121213;--onyx-selected:#242426;--onyx-divider:#1e1e20;--onyx-border:#262629;--onyx-text:#dcdcdf;--onyx-muted:#7a7b83;
+--bg-body:#000;--bg-main:#000;--bg-card:#0a0a0c;--bg-card-soft:#000;--bg-card-hover:#121213;--bg-screen:#000;--border-color:#1e1e20;--border-color-strong:#262629;--text-secondary:#7a7b83;
+--glass:#000;--glass-solid:#000;--fill-1:#0a0a0c;--fill-2:#121213;--fill-3:#242426;--sep:#1e1e20;--sep-strong:#262629;
+--sp-bg:#000;--sp-surface:#0a0a0c;--sp-surface-2:#0a0a0c;--sp-surface-hover:#121213;--sp-field:#101013;--sp-border:#262629;--sp-border-2:#262629;--sp-text-3:#7a7b83}
+.sidebar,.sp-sidebar{background:#000!important;border:0!important;border-right:1px solid #1e1e20!important}
+.app-header,.topbar,.sp-topbar,.panel-header,.panel-head,.modal-header,.status-bar{background:#000!important;border-bottom:1px solid #1e1e20!important}
+.card,.stat,.info-card,.modal-card,.sp-card,.account-card,.bank-card{background:#0a0a0c!important;border:1px solid #262629!important;border-radius:12px!important;box-shadow:none!important}
+.sp-window,#window.window,.window{background:#000!important;border:1px solid #262629!important}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select:not([multiple]){background-color:#101013!important;border:1px solid #262629!important;border-radius:8px!important}
+.btn:not(.btn-primary):not(.primary):not(.btn-danger):not(.btn-success){background:#121213!important;border:1px solid #262629!important;border-radius:8px!important}
+.btn:not(.btn-primary):not(.primary):not(.btn-danger):not(.btn-success):not(:disabled):hover{background:#242426!important}
+.btn-primary,.btn.primary,.btn-success,.btn-danger,.btn.danger{border-radius:8px!important}
+.nav-item{color:#7a7b83;border-radius:8px!important}
+.nav-item.active,.sidebar .active,.tab.active,.tabs .active,.is-active,.mono-menu .mono-item.on{background:#242426!important;color:#fff!important}
+.tile,.menu-tile{background:#0a0a0c!important;border:1px solid #262629!important;border-radius:12px!important}
+.tile.primary{background:#fff!important}
+.list-item,.tr{background:#000!important;border:0!important;border-bottom:1px solid #1e1e20!important;border-radius:0!important}
+.list-item:hover,.tr:not(.th):hover{background:#121213!important}
+.mono-menu{background:#0a0a0c!important;border:1px solid #262629}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#262629;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+#bank-app,#bossmenu-app,#admin-app,#forensics-app,#dealer-app,#multijob-app,#rent-app,#weathersync-app,#panel-app,#casino-app,#ac-app,#fuel-app{border-color:#262629}
+
+/* mono-clear: a dark color-scheme makes NUI paint an opaque backdrop */
+:root,html,body{color-scheme:normal!important}
+html:not([class*=model-]),html:not([class*=model-]) body{background:transparent!important}
